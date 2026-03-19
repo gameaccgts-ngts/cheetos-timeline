@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Type check
+echo "📝 Type checking..."
+npm run type-check
+
+# Linting
+echo "🔧 Linting..."
+npm run lint
+
+# Check ignore rules
+echo "🔒 Checking ignore rules..."
+npm run check-ignore-rules
+
+# Test with coverage
+echo "🧪 Running tests with coverage check..."
+npm run test:coverage-check
+
+echo "✅ All pre-commit checks passed!"
